@@ -21,6 +21,11 @@ Constrain the agents. Guards are enforced by the harness, not by prompts: a rule
 4. **Wire the result gate.** Confirm each `verify-*` target from orkester-verify exists and fails loudly; `orkester-exec` refuses to mark a task done without it.
 5. **Test one guard of each layer** by triggering it deliberately. A guard nobody has seen fire is a hope, not a guard.
 
+## Default guards — every repo gets these
+
+- **No co-authoring**: block `git commit` when the message contains an attribution line (`Co-Authored-By`, `Generated with`, or similar AI/tool attribution) → pre-action on Bash. Commits read as the project's work, full stop.
+- **Git writes are fenced**: block `git push`, `git merge`, `git rebase`, `git reset --hard`, `git branch -D`, and any `--force`/`-f` git variant → pre-action on Bash. The only sanctioned git writes are the ones in the git strategy: creating the pipeline branch and one commit per completed task. Push and merge belong to the user.
+
 ## Typical guards to generate
 
 - Block edits to generated code (`internal/gen/`, `*_pb.go`, lockfiles) → pre-action on Edit/Write matching those paths.

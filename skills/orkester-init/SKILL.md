@@ -20,7 +20,7 @@ Make a repo ready for pipelines. After init, any pipeline can start from a known
 
 ## Git strategy
 
-Record in `project.md` (defaults; the user can override): each pipeline executes on its own branch named `orkester/<pipeline-id>`; one commit per completed task, message = the task's goal line; merge is the user's call. If the repo is not a git repo, say so and offer `git init` — pipelines on an un-versioned repo lose their rollback safety.
+Record in `project.md` (defaults; the user can override): each pipeline executes on its own branch named `orkester/<pipeline-id>`; one commit per completed task, message = the task's goal line, **with no co-author or attribution lines**; push and merge are the user's call — agents never run them (the default guards from orkester-guards block git writes outside this flow). If the repo is not a git repo, say so and offer `git init` — pipelines on an un-versioned repo lose their rollback safety.
 
 ## Rules
 

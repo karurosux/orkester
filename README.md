@@ -8,22 +8,24 @@ input → research → plan (STE100, you approve it) → verify setup → guards
 
 ## Installation
 
-The repo is a single-plugin marketplace (`.claude-plugin/marketplace.json`), so it installs with the standard plugin commands.
-
-**From a local clone** — one command:
+The repo is a single-plugin marketplace (`.claude-plugin/marketplace.json`), so it installs with the standard plugin commands. Install it per project — orkester changes how development runs, so turn it on only where you want that:
 
 ```bash
-git clone https://github.com/karurosux/orkester.git
-claude plugin install orkester --marketplace ./orkester --scope user   # or --scope project / local
+cd <your-project>
+claude plugin install orkester --marketplace karurosux/orkester --scope project
 ```
 
-**From GitHub** — one command, no clone needed:
+Scopes: `--scope project` ships with the repo (`.claude/settings.json`), so teammates get it too; `--scope local` is just you, in that project only; `--scope user` turns it on for every project on your machine. Pin a version with `karurosux/orkester#v0.1.0`. The command also works as `/plugin install …` inside a session.
+
+That is the whole install — no cloning, no setup; Claude Code fetches the repo itself.
+
+**Working on orkester itself?** Then point `--marketplace` at your clone's directory instead (absolute, or relative starting with `./` or `../`):
 
 ```bash
-claude plugin install orkester --marketplace karurosux/orkester
+claude plugin install orkester --marketplace ./orkester --scope project
 ```
 
-Both also work as `/plugin install orkester --marketplace …` inside a session. The `--marketplace` value is just where the repo is: a directory on disk (absolute, or relative starting with `./` or `../`) or a GitHub `owner/repo`; pin a version with `karurosux/orkester#v0.1.0`.
+One caveat: a marketplace name keeps its first source. If the `orkester` marketplace was already added from the local directory, installing from `karurosux/orkester` is refused (and vice versa) — run `claude plugin marketplace remove orkester`, then install from the source you want.
 
 **Development mode** — load the clone without installing, for one session:
 
@@ -66,9 +68,8 @@ Everything lives in `.orkester/` in the target repo — files, not chat state, s
 - Verification over prompting: nothing is done until its verify command passes against the real app.
 - Tests grow with the code: a task that adds behavior adds the automated test (E2E and/or unit) that proves it, in the same task.
 - The plan is the contract: STE100 so neither a human reviewer nor a subagent can misread it; one mandatory human gate before execution.
-- Guards are enforced by hooks, not by prompts.
+- Guards are enforced by hooks, not by prompts. Two ship by default in every prepared repo: commits carry no co-author/AI-attribution lines, and git write commands (push, merge, rebase, resets, anything forced) are blocked — agents only branch and commit per task; push and merge are yours.
 - One task, one subagent, one self-contained brief; parallel where the dependency graph allows. Fix rounds reuse the same agent — one agent per task, never an agent swarm.
 - Dev-test-fix is automated at two levels: each subagent iterates against its verify command (up to 3 attempts), and the coordinator grants up to 2 more rounds — failures stop only their own dependency chain.
 - You touch a pipeline three times: give the input, approve the plan, read the report. Nothing in between waits on you.
 - The golden rule: everything that asks you for a decision — approvals, stuck alternatives, confirmations — is written in STE100, so you never have to decode a question before answering it.
-# orkester

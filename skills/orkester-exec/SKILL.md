@@ -14,7 +14,7 @@ Refuse to start unless all three hold:
 2. Every task has a runnable `Verify:` line (the verify targets from orkester-verify exist).
 3. The working tree is clean or the user said to build on the current state.
 
-Git: execute on the pipeline's branch per the strategy in `.orkester/project.md` (default `orkester/<pipeline-id>`, one commit per completed task, message = the task's goal line). Never merge; that is the user's call.
+Git: execute on the pipeline's branch per the strategy in `.orkester/project.md` (default `orkester/<pipeline-id>`, one commit per completed task, message = the task's goal line — no co-author or attribution lines, ever). The coordinator makes the commits; subagents never run git write commands. Never push or merge; those are the user's call.
 
 ## Procedure
 
