@@ -22,7 +22,7 @@ Apply the orkester-ste writing rules (working-document mode — rules only, no a
 1. **The input** — the restated request.
 2. **What exists** — current behavior and the files that make it, as `path:line` references.
 3. **What the change touches** — files, surfaces (web/mobile/CLI/API), data.
-4. **Constraints** — conventions, invariants, and guards the plan must respect.
+4. **Constraints** — conventions, invariants, guards, and past decision records (`docs/decisions/`) the plan must respect. A plan that contradicts a decision record must say so and ask; it must not silently re-decide.
 5. **External facts** — with sources.
 6. **Open questions** — decisions that need the user or a spike.
 

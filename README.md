@@ -61,7 +61,10 @@ Everything lives in `.orkester/` in the target repo — files, not chat state, s
   pipelines/<id>/           # research.md, plan.md (ledger), report.md
   feature-map.md            # repo-wide
   guards.md                 # repo-wide
+docs/decisions/             # decision records (STE): every call you make, kept where humans read
 ```
+
+`.orkester/` is machine state; `docs/decisions/` is knowledge that outlives pipelines. Each decision you make — a plan change, a stuck alternative, an overridden default — becomes a short record (context, decision, reason, effect) that research reads as a constraint, so nothing gets re-litigated.
 
 ## Principles
 
