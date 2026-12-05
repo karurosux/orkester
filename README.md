@@ -71,3 +71,4 @@ Everything lives in `.orkester/` in the target repo — files, not chat state, s
 - Dev-test-fix is automated at two levels: each subagent iterates against its verify command (up to 3 attempts), and the coordinator grants up to 2 more rounds — failures stop only their own dependency chain.
 - You touch a pipeline three times: give the input, approve the plan, read the report. Nothing in between waits on you.
 - The golden rule: everything that asks you for a decision — approvals, stuck alternatives, confirmations — is written in STE100, so you never have to decode a question before answering it.
+# orkester
