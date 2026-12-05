@@ -1,0 +1,73 @@
+# orkester
+
+A Claude Code plugin that automates development as much as possible: a stack-agnostic implementation of the verification-first method (skills teach the agent, the agent proves changes against the real running app, guards constrain what it may do and what may land).
+
+```
+input → research → plan (STE100, you approve it) → verify setup → guards → execute (parallel subagents) → report
+```
+
+## Installation
+
+The repo is a single-plugin marketplace (`.claude-plugin/marketplace.json`), so it installs with the standard plugin commands.
+
+**From a local clone** — one command:
+
+```bash
+git clone https://github.com/karurosux/orkester.git
+claude plugin install orkester --marketplace ./orkester --scope user   # or --scope project / local
+```
+
+**From GitHub** — one command, no clone needed:
+
+```bash
+claude plugin install orkester --marketplace karurosux/orkester
+```
+
+Both also work as `/plugin install orkester --marketplace …` inside a session. The `--marketplace` value is just where the repo is: a directory on disk (absolute, or relative starting with `./` or `../`) or a GitHub `owner/repo`; pin a version with `karurosux/orkester#v0.1.0`.
+
+**Development mode** — load the clone without installing, for one session:
+
+```bash
+claude --plugin-dir ./orkester
+```
+
+After editing skill files mid-session, run `/reload-plugins`.
+
+**After install**, the skills are namespaced under the plugin: `/orkester:orkester` (the pipeline manager), `/orkester:orkester-init`, `/orkester:orkester-plan`, and so on — type `/` in a session to see them. Start with `/orkester:orkester-init` in a repo you want to prepare.
+
+## The skills
+
+| Skill | What it does |
+|---|---|
+| `orkester` | The pipeline manager. Registers, tracks, and resumes pipelines; triggers every step; can run any step alone. |
+| `orkester-init` | Prepares a repo, once: stack profile, `.orkester/` state, agent contract (AGENTS.md), baseline harness + guards, git strategy. |
+| `orkester-research` | Turns input into grounded findings (`research.md`): what exists, what the change touches, what is unknown. |
+| `orkester-plan` | Turns findings into an STE100 task ledger of small, independently verifiable tasks that double as subagent briefs, plus an interactive review page with a dependency-graph diagram. Execution waits for your approval. |
+| `orkester-verify` | Detects the stack and generates the best verification harness per surface (Playwright for web, Maestro/XCUITest/Espresso for mobile, pexpect for CLI, …) and the feature map. |
+| `orkester-guards` | Generates pre-action guards (PreToolUse hooks), post-edit guards (PostToolUse checks), and the result gate, from a human-readable guard registry. |
+| `orkester-exec` | Coordinates execution: parallel subagent waves along the dependency graph, verification of every task by the coordinator, ledger kept current. |
+| `orkester-ste` | ASD-STE100 writing rules for all working documents, and interactive spec-sheet artifacts with diagrams for published explanations. |
+
+## State
+
+Everything lives in `.orkester/` in the target repo — files, not chat state, so pipelines are resumable and auditable:
+
+```
+.orkester/
+  index.md                  # pipeline registry
+  project.md                # stack profile: surfaces, commands, conventions, git strategy
+  pipelines/<id>/           # research.md, plan.md (ledger), report.md
+  feature-map.md            # repo-wide
+  guards.md                 # repo-wide
+```
+
+## Principles
+
+- Verification over prompting: nothing is done until its verify command passes against the real app.
+- Tests grow with the code: a task that adds behavior adds the automated test (E2E and/or unit) that proves it, in the same task.
+- The plan is the contract: STE100 so neither a human reviewer nor a subagent can misread it; one mandatory human gate before execution.
+- Guards are enforced by hooks, not by prompts.
+- One task, one subagent, one self-contained brief; parallel where the dependency graph allows. Fix rounds reuse the same agent — one agent per task, never an agent swarm.
+- Dev-test-fix is automated at two levels: each subagent iterates against its verify command (up to 3 attempts), and the coordinator grants up to 2 more rounds — failures stop only their own dependency chain.
+- You touch a pipeline three times: give the input, approve the plan, read the report. Nothing in between waits on you.
+- The golden rule: everything that asks you for a decision — approvals, stuck alternatives, confirmations — is written in STE100, so you never have to decode a question before answering it.

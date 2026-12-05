@@ -1,0 +1,8 @@
+{
+  "name": "orkester",
+  "description": "Stack-agnostic AI development pipeline: research, STE100 plans, guards, and verified parallel execution.",
+  "owner": { "name": "karurosux" },
+  "plugins": [
+    { "name": "orkester", "source": "./" }
+  ]
+}
