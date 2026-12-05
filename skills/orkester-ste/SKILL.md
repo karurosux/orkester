@@ -5,7 +5,7 @@ description: Write any document in ASD-STE100 Simplified Technical English, and 
 
 # orkester-ste
 
-Two modes. **Working-document mode**: another orkester skill sends you here for a repo file (`plan.md`, `research.md`, the feature map, a report) — apply only the writing rules; no artifact, no figures. **Published-page mode**: a human will read the result — full document structure, figures, interactivity, published as an artifact.
+Two modes. **Working-document mode**: another orkester skill sends you here for a repo file (`plan.md`, `research.md`, the feature map, a report, a decision record in `docs/decisions/`) — apply only the writing rules; no artifact, no figures. Every document orkester writes is STE — no exceptions. **Published-page mode**: a human will read the result — full document structure, figures, interactivity, published as an artifact.
 
 **The golden rule of the process: every question to the user is STE.** Approval requests, stuck alternatives, `[confirm]` entries, open questions — the writing rules below apply to all of them, in chat as much as in files. State the decision, the options, and the recommendation; one question per sentence.
 
