@@ -32,6 +32,7 @@ Constrain the agents. Guards are enforced by the harness, not by prompts: a rule
 - Block raw schema edits; require the migration generator → pre-action on Edit matching schema files.
 - Block `rm -rf`, force-push, and destructive DB commands outside the throwaway test DB → pre-action on Bash.
 - Typecheck + lint the edited file after every edit → post-edit.
+- Flag new inline comments in edited code → post-edit check that reports added comment lines back into the loop, excluding machine directives (shebangs, pragmas, `go:generate`, lint controls) and public-API doc comments. A report, not a block: comment detection has false positives (strings, URLs), so the agent judges the flag against the contract rule instead of being stopped by it.
 - Block writes of secret-shaped strings (keys, tokens) → pre-action on Write/Edit content match.
 
 ## Rules

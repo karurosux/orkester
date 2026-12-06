@@ -72,6 +72,7 @@ docs/decisions/             # decision records (STE): every call you make, kept 
 - Tests grow with the code: a task that adds behavior adds the automated test (E2E and/or unit) that proves it, in the same task.
 - The plan is the contract: STE100 so neither a human reviewer nor a subagent can misread it; one mandatory human gate before execution.
 - Guards are enforced by hooks, not by prompts. Two ship by default in every prepared repo: commits carry no co-author/AI-attribution lines, and git write commands (push, merge, rebase, resets, anything forced) are blocked — agents only branch and commit per task; push and merge are yours.
+- No inline comments: a comment that drifts from the code is false context that misleads the next agent. The code says it; the only allowed comments are constraints the code cannot show, machine directives, and required public-API docs.
 - One task, one subagent, one self-contained brief; parallel where the dependency graph allows. Fix rounds reuse the same agent — one agent per task, never an agent swarm.
 - Dev-test-fix is automated at two levels: each subagent iterates against its verify command (up to 3 attempts), and the coordinator grants up to 2 more rounds — failures stop only their own dependency chain.
 - You touch a pipeline three times: give the input, approve the plan, read the report. Nothing in between waits on you.
