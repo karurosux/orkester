@@ -1,6 +1,6 @@
 {
   "name": "orkester",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "author": { "name": "karurosux" },
   "license": "MIT",
   "description": "Stack-agnostic AI development pipeline: input → research → STE100 plan (human-reviewable, interactive) → verification harness + guards → parallel subagent execution."
