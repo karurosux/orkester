@@ -58,7 +58,7 @@ Everything lives in `.orkester/` in the target repo — files, not chat state, s
 .orkester/
   index.md                  # pipeline registry
   project.md                # stack profile: surfaces, commands, conventions, git strategy
-  pipelines/<id>/           # research.md, plan.md (ledger), report.md
+  pipelines/<id>/           # research.md, plan.md (ledger), prompts/<task>.md (frozen), report.md
   feature-map.md            # repo-wide
   guards.md                 # repo-wide
 docs/decisions/             # decision records (STE): every call you make, kept where humans read
@@ -74,6 +74,7 @@ docs/decisions/             # decision records (STE): every call you make, kept 
 - Guards are enforced by hooks, not by prompts. Two ship by default in every prepared repo: commits carry no co-author/AI-attribution lines, and git write commands (push, merge, rebase, resets, anything forced) are blocked — agents only branch and commit per task; push and merge are yours.
 - No inline comments: a comment that drifts from the code is false context that misleads the next agent. The code says it; the only allowed comments are constraints the code cannot show, machine directives, and required public-API docs.
 - One task, one subagent, one self-contained brief; parallel where the dependency graph allows. Fix rounds reuse the same agent — one agent per task, never an agent swarm.
+- Prompts are frozen at plan time: each task's complete subagent prompt is a file, approved with the plan and dispatched verbatim — execution never depends on the coordinator's in-the-moment context to assemble instructions.
 - Dev-test-fix is automated at two levels: each subagent iterates against its verify command (up to 3 attempts), and the coordinator grants up to 2 more rounds — failures stop only their own dependency chain.
 - You touch a pipeline three times: give the input, approve the plan, read the report. Nothing in between waits on you.
 - The golden rule: everything that asks you for a decision — approvals, stuck alternatives, confirmations — is written in STE100, so you never have to decode a question before answering it.
