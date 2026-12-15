@@ -60,7 +60,8 @@ Everything lives in `.orkester/` in the target repo — files, not chat state, s
   project.md                # stack profile: surfaces, commands, conventions, git strategy
   pipelines/<id>/           # research.md, plan.md (ledger), prompts/<task>.md (frozen), report.md
   feature-map.md            # repo-wide
-  guards.md                 # repo-wide
+  guards.md                 # repo-wide guard registry
+  guards/                   # one script per guard + test.sh
 docs/decisions/             # decision records (STE): every call you make, kept where humans read
 ```
 
@@ -71,7 +72,7 @@ docs/decisions/             # decision records (STE): every call you make, kept 
 - Verification over prompting: nothing is done until its verify command passes against the real app.
 - Tests grow with the code: a task that adds behavior adds the automated test (E2E and/or unit) that proves it, in the same task.
 - The plan is the contract: STE100 so neither a human reviewer nor a subagent can misread it; one mandatory human gate before execution.
-- Guards are enforced by hooks, not by prompts. Two ship by default in every prepared repo: commits carry no co-author/AI-attribution lines, and git write commands (push, merge, rebase, resets, anything forced) are blocked — agents only branch and commit per task; push and merge are yours.
+- Guards are enforced by hooks, not by prompts. Each guard is a script in `.orkester/guards/` with its own block and allow test cases; hooks only call it. Two ship by default in every prepared repo, installed by init without asking: agents cannot commit or push — every git write (commit, push, branch, merge, rebase, reset, stash, anything forced) is blocked, so git is read-only for them; and commits carry no AI-attribution lines (Claude Code's attribution setting off plus a git `commit-msg` hook). You branch, commit, and push; each pipeline report gives you a suggested commit per task.
 - No inline comments: a comment that drifts from the code is false context that misleads the next agent. The code says it; the only allowed comments are constraints the code cannot show, machine directives, and required public-API docs.
 - One task, one subagent, one self-contained brief; parallel where the dependency graph allows. Fix rounds reuse the same agent — one agent per task, never an agent swarm.
 - Prompts are frozen at plan time: each task's complete subagent prompt is a file, approved with the plan and dispatched verbatim — execution never depends on the coordinator's in-the-moment context to assemble instructions.
