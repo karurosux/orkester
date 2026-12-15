@@ -44,7 +44,7 @@ After editing skill files mid-session, run `/reload-plugins`.
 | `orkester` | The pipeline manager. Registers, tracks, and resumes pipelines; triggers every step; can run any step alone. |
 | `orkester-init` | Prepares a repo, once: stack profile, `.orkester/` state, agent contract (AGENTS.md), baseline harness + guards, git strategy. |
 | `orkester-research` | Turns input into grounded findings (`research.md`): what exists, what the change touches, what is unknown. |
-| `orkester-plan` | Turns findings into an STE100 task ledger of small, independently verifiable tasks that double as subagent briefs, plus an interactive review page with a dependency-graph diagram. Execution waits for your approval. |
+| `orkester-plan` | Explains how the change will be done, then turns that into an STE100 task ledger of small, independently verifiable, named tasks that double as subagent briefs, plus an interactive review page with a dependency-graph diagram. Execution waits for your approval. |
 | `orkester-verify` | Detects the stack and generates the best verification harness per surface (Playwright for web, Maestro/XCUITest/Espresso for mobile, pexpect for CLI, …) and the feature map. |
 | `orkester-guards` | Generates pre-action guards (PreToolUse hooks), post-edit guards (PostToolUse checks), and the result gate, from a human-readable guard registry. |
 | `orkester-exec` | Coordinates execution: parallel subagent waves along the dependency graph, verification of every task by the coordinator, ledger kept current. |
